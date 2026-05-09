@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI tro ly sach</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <div class="title-group">
+            <h1>AI tro ly sach</h1>
+            <p>Hoi goi y sach dua tren du lieu trong database.</p>
+        </div>
+        <nav class="nav-actions">
+            <a class="link-btn" href="/books">Trang sach</a>
+        </nav>
+    </header>
+
+    <section class="panel">
+        <form class="search-form" method="post" action="/ai">
+            <input name="question" th:value="${question}"
+                   placeholder="Vi du: Goi y sach con hang gia duoi 100000">
+            <button class="btn btn-primary" type="submit">Hoi AI</button>
+        </form>
+
+        <div class="answer-box" th:if="${answer}">
+            <h3>Cau hoi</h3>
+            <p th:text="${question}"></p>
+
+            <h3>AI tra loi</h3>
+            <p th:text="${answer}"></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

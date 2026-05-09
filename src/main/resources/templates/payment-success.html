@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán thành công</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="success-card">
+    <h1>Thanh toán thành công</h1>
+    <p>Đơn hàng của bạn đã được ghi nhận.</p>
+
+    <div class="summary">
+        <div class="summary-row">
+            <span>Mã đơn hàng</span>
+            <strong th:text="${order.id}"></strong>
+        </div>
+        <div class="summary-row">
+            <span>Tổng tiền</span>
+            <strong class="price" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></strong>
+        </div>
+        <div class="summary-row">
+            <span>Trạng thái</span>
+            <strong th:text="${order.status}"></strong>
+        </div>
+    </div>
+
+    <a class="btn btn-primary" href="/books">Tiếp tục mua sách</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form sách</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <div class="title-group">
+            <h1>Thêm / Sửa sách</h1>
+            <p>Cập nhật thông tin sách, giá bán, tồn kho và ảnh bìa.</p>
+        </div>
+        <nav class="nav-actions">
+            <a class="link-btn" href="/admin/books">Quay lại</a>
+        </nav>
+    </header>
+
+    <section class="panel">
+        <form class="form-grid" th:action="@{/admin/books/save}" th:object="${book}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="field">
+                <label for="title">Tên sách</label>
+                <input id="title" th:field="*{title}" placeholder="Nhập tên sách" required>
+            </div>
+            <div class="field">
+                <label for="author">Tác giả</label>
+                <input id="author" th:field="*{author}" placeholder="Nhập tác giả" required>
+            </div>
+            <div class="field">
+                <label for="price">Giá</label>
+                <input id="price" th:field="*{price}" type="number" step="1000" min="0" placeholder="Nhập giá" required>
+            </div>
+            <div class="field">
+                <label for="quantity">Số lượng</label>
+                <input id="quantity" th:field="*{quantity}" type="number" min="0" placeholder="Nhập số lượng" required>
+            </div>
+            <div class="field">
+                <label for="coverImage">Link ảnh bìa</label>
+                <input id="coverImage" th:field="*{coverImage}" placeholder="Dán URL ảnh bìa">
+            </div>
+
+            <button class="btn btn-primary" type="submit">Lưu sách</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
